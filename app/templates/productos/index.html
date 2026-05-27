@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 pb-5">
+    <h2 class="fw-bold mb-4"><i class="bi bi-box-seam me-2"></i>Gestión de Productos</h2>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Nuevo Producto</h5>
+                    <form action="{{ url_for('bp_productos.crear') }}" method="POST">
+                        <div class="mb-2">
+                            <label class="small text-muted">Nombre</label>
+                            <input type="text" name="nombre" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="small text-muted">Precio</label>
+                            <input type="number" step="0.01" name="precio" class="form-control form-control-sm" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-muted">Stock</label>
+                            <input type="number" name="stock" class="form-control form-control-sm" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark btn-sm w-100">Guardar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="py-3 px-4">Nombre</th>
+                                    <th class="py-3 px-4">Precio</th>
+                                    <th class="py-3 px-4">Stock</th>
+                                    <th class="py-3 px-4 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for item in productos %}
+                                <tr>
+                                    <td class="py-3 px-4 fw-semibold">{{ item.nombre }}</td>
+                                    <td class="py-3 px-4">Bs. {{ item.precio }}</td>
+                                    <td class="py-3 px-4">{{ item.stock }}</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <a href="{{ url_for('bp_productos.update', id=item.id) }}" class="btn btn-sm btn-outline-dark me-1" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a href="{{ url_for('bp_productos.delete', id=item.id) }}" class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="return confirm('¿Seguro que deseas eliminar?');">
+                                            <i class="bi bi-trash3"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

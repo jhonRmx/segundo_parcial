@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 pb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">
+            <i class="bi bi-cart-plus me-2"></i>Gestión de Pedidos
+        </h2>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Nuevo Pedido</h5>
+                    <form action="{{ url_for('bp_pedidos.crear') }}" method="POST">
+                        <div class="mb-2">
+                            <label class="small text-muted">Cliente</label>
+                            <select name="cliente_id" class="form-select form-select-sm" required>
+                                {% for c in clientes %}
+                                <option value="{{ c.id }}">{{ c.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-2">
+                            <label class="small text-muted">Producto</label>
+                            <select name="producto_id" class="form-select form-select-sm" required>
+                                {% for p in productos %}
+                                <option value="{{ p.id }}">{{ p.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="small text-muted">Monto Total (Bs.)</label>
+                            <input type="number" step="0.01" name="monto" class="form-control form-control-sm" required>
+                        </div>
+                        <button type="submit" class="btn btn-dark btn-sm w-100">Registrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="py-3 px-4">Fecha</th>
+                                    <th class="py-3 px-4">Cliente</th>
+                                    <th class="py-3 px-4">Producto</th>
+                                    <th class="py-3 px-4">Monto</th>
+                                    <th class="py-3 px-4 text-center">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in pedidos %}
+                                <tr>
+                                    <td class="py-3 px-4 small">{{ p.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+                                    <td class="py-3 px-4 fw-semibold">{{ p.cliente.nombre }}</td>
+                                    <td class="py-3 px-4">{{ p.producto.nombre }}</td>
+                                    <td class="py-3 px-4">Bs. {{ p.monto }}</td>
+                                    <td class="py-3 px-4 text-center">
+                                        <a href="{{ url_for('bp_pedidos.update', id=p.id) }}" class="btn btn-sm btn-outline-dark me-1" title="Editar">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                        <a href="{{ url_for('bp_pedidos.delete', id=p.id) }}" class="btn btn-sm btn-outline-danger" title="Eliminar" onclick="return confirm('¿Seguro que deseas eliminar este pedido?');">
+                                            <i class="bi bi-trash3"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

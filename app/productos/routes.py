@@ -1,0 +1,47 @@
+from flask import Blueprint ,render_template ,request ,redirect ,url_for 
+from app import db 
+from app .models import Producto 
+
+bp_productos =Blueprint ('bp_productos',__name__ )
+
+@bp_productos .route ('/')
+def index ():
+    productos =Producto .query .all ()
+    return render_template ('productos/index.html',productos =productos )
+
+@bp_productos .route ('/crear',methods =['POST'])
+def crear ():
+    nombre =request .form .get ('nombre')
+    precio =float (request .form .get ('precio'))
+    stock =int (request .form .get ('stock'))
+
+    nuevo_producto =Producto (nombre =nombre ,precio =precio ,stock =stock )
+    db .session .add (nuevo_producto )
+    db .session .commit ()
+
+    return redirect (url_for ('bp_productos.index'))
+
+
+
+
+
+@bp_productos .route ('/update/<int:id>',methods =['GET','POST'])
+def update (id ):
+    producto =Producto .query .get_or_404 (id )
+
+    if request .method =='POST':
+        producto .nombre =request .form .get ('nombre')
+        producto .precio =float (request .form .get ('precio'))
+        producto .stock =int (request .form .get ('stock'))
+        db .session .commit ()
+        return redirect (url_for ('bp_productos.index'))
+
+    return render_template ('productos/update.html',producto =producto )
+
+@bp_productos .route ('/delete/<int:id>')
+def delete (id ):
+    producto =Producto .query .get_or_404 (id )
+    db .session .delete (producto )
+    db .session .commit ()
+
+    return redirect (url_for ('bp_productos.index'))

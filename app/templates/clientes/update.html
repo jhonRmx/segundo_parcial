@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4">Editar Cliente</h3>
+    <div class="card border-0 shadow-sm col-md-6">
+        <div class="card-body">
+            <form action="{{ url_for('bp_clientes.update', id=cliente.id) }}" method="POST">
+                <div class="mb-3">
+                    <label class="small text-muted">Nombre</label>
+                    <input type="text" name="nombre" class="form-control" value="{{ cliente.nombre }}" required>
+                </div>
+                <div class="mb-3">
+                    <label class="small text-muted">Teléfono</label>
+                    <input type="text" name="telefono" class="form-control" value="{{ cliente.telefono }}">
+                </div>
+                <button type="submit" class="btn btn-dark">Guardar Cambios</button>
+                <a href="{{ url_for('bp_clientes.index') }}" class="btn btn-outline-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
